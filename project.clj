@@ -9,7 +9,7 @@
 
   :profiles {:dev      {:dependencies   [[clj-kondo "2026.10.26" :exclusions [org.clojure/tools.reader]] ;; conflict with sente
                                          [clj-http "3.13.1" :exclusions [commons-io]] ;; later version in reitit-ring
-                                         [ch.qos.logback/logback-classic "1.6.6" :exclusions [org.slf4j/slf4j-api]] ;; conflict with jetty-server 12.1.15
+                                         [ch.qos.logback/logback-classic "1.6.7" :exclusions [org.slf4j/slf4j-api]] ;; conflict with jetty-server 12.1.15
                                          [hiccup "2.0.0"]
                                          [ring/ring-core "1.15.6"]
                                          [ring/ring-anti-forgery "1.4.0"]
@@ -30,7 +30,7 @@
         slipway.security.oauth2.rfc9728.error-handler]
 
   :dependencies [[org.clojure/clojure "1.12.6"]
-                 [org.clojure/tools.logging "1.3.1"]
+                 [org.clojure/tools.logging "1.3.2"]
                  [org.ring-clojure/ring-core-protocols "1.15.6"]
                  [com.taoensso/sente "1.17.0"]
                  [com.nimbusds/nimbus-jose-jwt "10.10"]
