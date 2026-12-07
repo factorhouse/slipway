@@ -2,6 +2,10 @@
 All notable changes to this project will be documented in this file. This change log follows the conventions of [keepachangelog.com](http://keepachangelog.com/)
 add okta at verification implementation
 
+## [2.1.18] - 2026-12-07
+
+* Bump to Jetty 12.1.16
+
 ## [2.1.17] - 2026-11-12
 
 * Bump to Jetty 12.1.15

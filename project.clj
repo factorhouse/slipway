@@ -1,4 +1,4 @@
-(defproject io.factorhouse/slipway-jetty12 "2.1.17"
+(defproject io.factorhouse/slipway-jetty12 "2.1.18"
 
   :description "A Clojure Companion for Jetty 12.1"
 
@@ -7,9 +7,9 @@
   :license {:name "Apache 2.0 License"
             :url  "https://github.com/factorhouse/slipway/blob/main/LICENSE"}
 
-  :profiles {:dev      {:dependencies   [[clj-kondo "2026.10.26" :exclusions [org.clojure/tools.reader]] ;; conflict with sente
+  :profiles {:dev      {:dependencies   [[clj-kondo "2026.12.01" :exclusions [org.clojure/tools.reader]] ;; conflict with sente
                                          [clj-http "3.13.1" :exclusions [commons-io]] ;; later version in reitit-ring
-                                         [ch.qos.logback/logback-classic "1.6.7" :exclusions [org.slf4j/slf4j-api]] ;; conflict with jetty-server 12.1.15
+                                         [ch.qos.logback/logback-classic "1.6.8" :exclusions [org.slf4j/slf4j-api]] ;; conflict with jetty-server 12.1.16
                                          [hiccup "2.0.0"]
                                          [ring/ring-core "1.15.6"]
                                          [ring/ring-anti-forgery "1.4.0"]
@@ -29,19 +29,19 @@
         slipway.security.oidc.user.principal
         slipway.security.oauth2.rfc9728.error-handler]
 
-  :dependencies [[org.clojure/clojure "1.12.6"]
+  :dependencies [[org.clojure/clojure "1.12.8"]
                  [org.clojure/tools.logging "1.3.2"]
                  [org.ring-clojure/ring-core-protocols "1.15.6"]
                  [com.taoensso/sente "1.17.0"]
-                 [com.nimbusds/nimbus-jose-jwt "10.10"]
-                 [org.eclipse.jetty/jetty-server "12.1.15"]
-                 [org.eclipse.jetty/jetty-session "12.1.15"]
-                 [org.eclipse.jetty/jetty-security "12.1.15"]
-                 [org.eclipse.jetty/jetty-openid "12.1.15"]
-                 [org.eclipse.jetty.websocket/jetty-websocket-jetty-api "12.1.15"]
-                 [org.eclipse.jetty.websocket/jetty-websocket-jetty-server "12.1.15"]
-                 [org.eclipse.jetty.compression/jetty-compression-server "12.1.15"]
-                 [org.eclipse.jetty.compression/jetty-compression-gzip "12.1.15"]]
+                 [com.nimbusds/nimbus-jose-jwt "10.11"]
+                 [org.eclipse.jetty/jetty-server "12.1.16"]
+                 [org.eclipse.jetty/jetty-session "12.1.16"]
+                 [org.eclipse.jetty/jetty-security "12.1.16"]
+                 [org.eclipse.jetty/jetty-openid "12.1.16"]
+                 [org.eclipse.jetty.websocket/jetty-websocket-jetty-api "12.1.16"]
+                 [org.eclipse.jetty.websocket/jetty-websocket-jetty-server "12.1.16"]
+                 [org.eclipse.jetty.compression/jetty-compression-server "12.1.16"]
+                 [org.eclipse.jetty.compression/jetty-compression-gzip "12.1.16"]]
 
   :source-paths ["src"]
   :java-source-paths ["src-java"]
