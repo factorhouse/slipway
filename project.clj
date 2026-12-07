@@ -1,4 +1,4 @@
-(defproject io.factorhouse/slipway-jetty12 "2.1.17"
+(defproject io.factorhouse/slipway-jetty12 "2.1.18"
 
   :description "A Clojure Companion for Jetty 12.1"
 
