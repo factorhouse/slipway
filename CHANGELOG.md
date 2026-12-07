@@ -9,7 +9,7 @@ add okta at verification implementation
 ## [2.1.17] - 2026-11-12
 
 * Bump to Jetty 12.1.15
-* 
+
 ## [2.1.16] - 2026-10-06
 
 * Bump to Jetty 12.1.14 and Nimbus Jose 10.10
