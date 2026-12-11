@@ -140,7 +140,7 @@ Slipway provides a base ContextHandler that processes a Request in the following
 -> SecurityHandler (optional)
 -> WebsocketHandler (optional)
 -> SyncHandler
--> ring-handler
+-> ApplicationHandler (your Clojure code)
 ```
 
 ### Slipway requests
@@ -204,7 +204,7 @@ These errors will be handled by the configured `:slipway.context/error-handler` 
 
 #### Application level errors
 
-Your Clojure `:slipway.context/ring-handler` may return any range of application level errors.
+Your Clojure `:slipway.context/app-handler` may return any range of application level errors.
 
 #### Reference error handler implementations
 
@@ -256,7 +256,7 @@ See [slipway.clj](src/slipway.clj) for all configuration options.
                        ::https/:truststore-password "password"
                        ::https/:truststore-type     "PKCS12"}
       handler-ui      {::context/virtual-hosts      ["@connector-3443"]
-                       ::context/ring-handler       (handler/ui-handler)
+                       ::context/app-handler       (handler/ui-handler)
                        ::websockets/enabled?        true
                        ::security/handler           :oidc
                        ::oidc/issuer                "http://localhost:8080/realms/master"
@@ -270,7 +270,7 @@ See [slipway.clj](src/slipway.clj) for all configuration options.
                        ::hash/constraint-mappings   app/constraints}
       handler-api     {::context/path                               "/api"
                        ::context/virtual-hosts                      ["@connector-3443"]
-                       ::context/ring-handler                       (app/api-handler)
+                       ::context/app-handler                       (app/api-handler)
                        ::context/error-handler                      (RFC9728ErrorHandler. true)
                        ::security/handler                           :oidc
                        ::session/enabled?                           false
@@ -283,7 +283,7 @@ See [slipway.clj](src/slipway.clj) for all configuration options.
                        ::oidc/constraint-mappings                   app/constraints}
       handler-otel    {::context/path             "/otel"
                        ::context/virtual-hosts    ["@connector-3000"]
-                       ::context/ring-handler     (handler/otel-handler)
+                       ::context/app-handler     (handler/otel-handler)
                        ::security/handler         :hash
                        ::hash/realm               "slipway"
                        ::hash/users               [["prometheus" "password" ["metrics"]]]
@@ -435,11 +435,9 @@ The same rules about `:name` and `:http-forwarded` apply as to the `slipway.conn
 
 ### [ns: slipway.context](src/slipway/context.clj)
 
-Configure a
-Jetty [ContextHandler](https://jetty.org/docs/jetty/12.1/programming-guide/server/http.html#handler-use-context)
+Configure a Jetty [ContextHandler](https://jetty.org/docs/jetty/12.1/programming-guide/server/http.html#handler-use-context)
 scoped to a context-path, all requests to that path will be handled by this context handler, and ultimately the
-ring-handler
-that it is configured with.
+app-handler that it is configured with.
 
 The default implementation of ContextHandler can be configured with compression, session, security, and websocket
 support.
@@ -450,7 +448,7 @@ These features are configured by providing a map of mxied namespaces, see the ex
 ```clojure
 #:slipway.context
         {:path            "the context path, default '/'"
-         :ring-handler    "the ring-handler descendant of this context-handler"
+         :app-handler     "the application-handler of this context-handler"
          :null-path-info? "true if /path is not redirected to /path/, default true"
          :virtual-hosts   "a list of ^String virtual hosts for the context"
          :error-handler   "the error-handler used by this context-handler for context level errors"

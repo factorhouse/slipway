@@ -57,7 +57,7 @@
                                          :truststore          "dev-resources/my-truststore.jks"
                                          :truststore-password "password"
                                          :truststore-type     "PKCS12"}
-                 :handler       {::context/ring-handler (app/handler)
+                 :handler       {::context/app-handler (app/handler)
                                  ::websockets/enabled?  true}
                  :error-handler app/server-error-handler})
 
@@ -127,7 +127,7 @@
                                          :truststore          "dev-resources/my-truststore.jks"
                                          :truststore-password "password"
                                          :truststore-type     "PKCS12"}
-                 :handler       {::context/ring-handler     (app/handler)
+                 :handler       {::context/app-handler     (app/handler)
                                  ::security/handler         :hash
                                  ::hash/realm               "slipway"
                                  ::hash/user-file           "dev-resources/jaas/hash-realm.properties"
@@ -188,7 +188,7 @@
                                          :truststore          "dev-resources/my-truststore.jks"
                                          :truststore-password "password"
                                          :truststore-type     "PKCS12"}
-                 :handler       {::context/ring-handler     (app/handler)
+                 :handler       {::context/app-handler     (app/handler)
                                  ::security/handler         :hash
                                  ::hash/realm               "slipway"
                                  ::hash/user-file           "dev-resources/jaas/hash-realm.properties"
@@ -247,7 +247,7 @@
                                        :truststore          "dev-resources/my-truststore.jks"
                                        :truststore-password "password"
                                        :truststore-type     "PKCS12"}
-               :handler       {::context/ring-handler (app/handler)
+               :handler       {::context/app-handler (app/handler)
                                ::websockets/enabled?  true}
                :error-handler app/server-error-handler})
 
@@ -373,7 +373,7 @@
                                        :truststore          "dev-resources/my-truststore.jks"
                                        :truststore-password "password"
                                        :truststore-type     "PKCS12"}
-               :handler       {::context/ring-handler     (app/handler)
+               :handler       {::context/app-handler     (app/handler)
                                ::security/handler         :hash
                                ::hash/realm               "slipway"
                                ::hash/user-file           "dev-resources/jaas/hash-realm.properties"
@@ -520,7 +520,7 @@
                                        :truststore          "dev-resources/my-truststore.jks"
                                        :truststore-password "password"
                                        :truststore-type     "PKCS12"}
-               :handler       {::context/ring-handler     (app/handler)
+               :handler       {::context/app-handler     (app/handler)
                                ::security/handler         :hash
                                ::hash/realm               "slipway"
                                ::hash/user-file           "dev-resources/jaas/hash-realm.properties"

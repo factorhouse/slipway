@@ -32,7 +32,7 @@
 (defn start-with-openid-auth-code!
   []
   (start! #::server{:connector     {::http/port 3000}
-                    :handler       {::context/ring-handler     (app/handler)
+                    :handler       {::context/app-handler     (app/handler)
                                     ::security/handler         :oidc
                                     ::oidc/issuer              "http://localhost:8080/realms/master"
                                     ::oidc/client-id           "slipway"
@@ -62,7 +62,7 @@
   []
   (start! #::server{:connector     {::http/port            3000
                                     ::http/http-forwarded? true} ;; <---- specific http-forwarded configuration for proxied oidc
-                    :handler       {::context/ring-handler     (app/handler)
+                    :handler       {::context/app-handler     (app/handler)
                                     ::session/same-site        :lax
                                     ::security/handler         :oidc
                                     ::oidc/issuer              "http://localhost:8080/realms/master"
@@ -84,7 +84,7 @@
 (defn start-with-openid-auth-code-absolute!
   []
   (start! #::server{:connector     {::http/port 3000}
-                    :handler       {::context/ring-handler       (app/handler)
+                    :handler       {::context/app-handler       (app/handler)
                                     ::session/same-site          :lax
                                     ::security/handler           :oidc
                                     ::oidc/issuer                "http://localhost:8080/realms/master"
@@ -105,7 +105,7 @@
 (defn start-with-openid-client-creds!
   []
   (start! #::server{:connector     {::http/port 3000}
-                    :handler       {::context/ring-handler                       (app/handler)
+                    :handler       {::context/app-handler                       (app/handler)
                                     ::context/error-handler                      (RFC9728ErrorHandler. true)
                                     ::security/handler                           :oidc
                                     ::session/enabled?                           false

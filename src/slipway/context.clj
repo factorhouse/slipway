@@ -14,15 +14,15 @@
            (org.eclipse.jetty.server.handler ContextHandler ContextHandlerCollection)
            (slipway.handler SyncHandler)))
 
-(defn app-handler
-  [ring-handler opts]
-  (if ring-handler
-    (SyncHandler. ring-handler (websockets/path-spec opts))
-    (throw (ex-info "required ring-handler is nil" {}))))
+(defn application-handler
+  [app-handler opts]
+  (if app-handler
+    (SyncHandler. app-handler (websockets/path-spec opts))
+    (throw (ex-info "required app-handler is nil" {}))))
 
 (defn wrap-websockets
-  [handler context-handler server ring-handler opts]
-  (if-let [ws-handler (websockets/handler server context-handler ring-handler opts)]
+  [handler context-handler server app-handler opts]
+  (if-let [ws-handler (websockets/handler server context-handler app-handler opts)]
     (doto ws-handler (.setHandler handler))
     handler))
 
@@ -70,23 +70,23 @@
      -> SecurityHandler (optional)
      -> WebsocketHandler (optional)
      -> SyncHandler
-     -> ring-handler"
-  [^Server server {::keys [ring-handler] :as opts}]
+     -> ApplicationHandler (your Clojure code)"
+  [^Server server {::keys [app-handler] :as opts}]
   (let [context-handler     (base-handler opts)
-        application-handler (-> (app-handler ring-handler opts)
-                                (wrap-websockets context-handler server ring-handler opts)
+        application-handler (-> (application-handler app-handler opts)
+                                (wrap-websockets context-handler server app-handler opts)
                                 (wrap-security-and-session opts)
                                 (wrap-compression opts))]
     (.setHandler context-handler ^Handler application-handler)
     context-handler))
 
 (comment
-  #:slipway.context{:path             "the context path, default '/'"
-                    :ring-handler     "the ring-handler descendant of this context-handler"
-                    :null-path-info?  "true if /path is not redirected to /path/, default true"
-                    :virtual-hosts    "a list of ^String virtual hosts for the context"
-                    :error-handler    "the error-handler used by this context-handler for context level errors"
-                    :handlers         "a sequence of [:slipway.context], when used with ::server/handler of ::context/handler-collection"})
+  #:slipway.context{:path            "the context path, default '/'"
+                    :app-handler     "the application-handler of this context-handler"
+                    :null-path-info? "true if /path is not redirected to /path/, default true"
+                    :virtual-hosts   "a list of ^String virtual hosts for the context"
+                    :error-handler   "the error-handler used by this context-handler for context level errors"
+                    :handlers        "a sequence of [:slipway.context], when used with ::server/handler of ::context/handler-collection"})
 
 (defmethod server/handler :default
   [^Server server opts]

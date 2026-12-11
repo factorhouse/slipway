@@ -23,7 +23,7 @@
   (try
     (test-server/start!
      #::server{:connector     {::http/port 3000}
-               :handler       {::context/ring-handler (app/handler)}
+               :handler       {::context/app-handler (app/handler)}
                :error-handler app/server-error-handler})
 
     ;; gzip/deflate accept-encodings are the default
@@ -60,7 +60,7 @@
   (try
     (test-server/start!
      #::server{:connector     {::http/port 3000}
-               :handler       {::context/ring-handler (app/handler)
+               :handler       {::context/app-handler (app/handler)
                                ::compression/enabled? nil}
                :error-handler app/server-error-handler})
 
@@ -91,7 +91,7 @@
   (try
     (test-server/start!
      #::server{:connector     {::http/port 3000}
-               :handler       {::context/ring-handler (app/handler)
+               :handler       {::context/app-handler (app/handler)
                                ::compression/enabled? true}
                :error-handler app/server-error-handler})
 
@@ -122,7 +122,7 @@
   (try
     (test-server/start!
      #::server{:connector     {::http/port 3000}
-               :handler       {::context/ring-handler (app/handler)
+               :handler       {::context/app-handler (app/handler)
                                ::compression/enabled? false}
                :error-handler app/server-error-handler})
 
@@ -156,7 +156,7 @@
   (try
     (test-server/start!
      #::server{:connector     {::http/port 3000}
-               :handler       {::context/ring-handler     (app/handler)
+               :handler       {::context/app-handler     (app/handler)
                                ::security/handler         :hash
                                ::hash/realm               "slipway"
                                ::hash/user-file           "dev-resources/jaas/hash-realm.properties"
@@ -317,7 +317,7 @@
   (try
     (test-server/start!
      #::server{:connector     {::http/port 3000}
-               :handler       {::context/ring-handler     (app/handler)
+               :handler       {::context/app-handler     (app/handler)
                                ::security/handler         :hash
                                ::hash/realm               "slipway"
                                ::hash/user-file           "dev-resources/jaas/hash-realm.properties"

@@ -29,7 +29,7 @@
                                        :truststore          "dev-resources/my-truststore.jks"
                                        :truststore-password "password"
                                        :truststore-type     "PKCS12"}
-               :handler       #::context{:ring-handler (app/handler)}
+               :handler       #::context{:app-handler (app/handler)}
                :error-handler app/server-error-handler})
 
     ;; gzip/deflate accept-encodings are the default
@@ -75,7 +75,7 @@
                                        :truststore          "dev-resources/my-truststore.jks"
                                        :truststore-password "password"
                                        :truststore-type     "PKCS12"}
-               :handler       {::context/ring-handler (app/handler)
+               :handler       {::context/app-handler (app/handler)
                                ::compression/enabled? nil}
                :error-handler app/server-error-handler})
 
@@ -113,7 +113,7 @@
                                        :truststore          "dev-resources/my-truststore.jks"
                                        :truststore-password "password"
                                        :truststore-type     "PKCS12"}
-               :handler       {::context/ring-handler (app/handler)
+               :handler       {::context/app-handler (app/handler)
                                ::compression/enabled? true}
                :error-handler app/server-error-handler})
 
@@ -151,7 +151,7 @@
                                        :truststore          "dev-resources/my-truststore.jks"
                                        :truststore-password "password"
                                        :truststore-type     "PKCS12"}
-               :handler       {::context/ring-handler (app/handler)
+               :handler       {::context/app-handler (app/handler)
                                ::compression/enabled? false}
                :error-handler app/server-error-handler})
 
@@ -190,7 +190,7 @@
                                        :truststore          "dev-resources/my-truststore.jks"
                                        :truststore-password "password"
                                        :truststore-type     "PKCS12"}
-               :handler       {::context/ring-handler     (app/handler)
+               :handler       {::context/app-handler     (app/handler)
                                ::security/handler         :hash
                                ::hash/realm               "slipway"
                                ::hash/user-file           "dev-resources/jaas/hash-realm.properties"
@@ -358,7 +358,7 @@
                                        :truststore          "dev-resources/my-truststore.jks"
                                        :truststore-password "password"
                                        :truststore-type     "PKCS12"}
-               :handler       {::context/ring-handler     (app/handler)
+               :handler       {::context/app-handler     (app/handler)
                                ::security/handler         :hash
                                ::hash/realm               "slipway"
                                ::hash/user-file           "dev-resources/jaas/hash-realm.properties"
@@ -461,7 +461,7 @@
                                          :truststore          "dev-resources/my-truststore.jks"
                                          :truststore-password "password"
                                          :truststore-type     "PKCS12"}
-                 :handler       #::context{:ring-handler (app/handler)}
+                 :handler       #::context{:app-handler (app/handler)}
                  :error-handler app/server-error-handler})
 
       (let [result     (-> (client/do-get "https://localhost:3443/user" {:insecure? true})
@@ -493,7 +493,7 @@
                                          :truststore-type         "PKCS12"
                                          :sts-max-age-s           31536000
                                          :sts-include-subdomains? true}
-                 :handler       #::context{:ring-handler (app/handler)}
+                 :handler       #::context{:app-handler (app/handler)}
                  :error-handler app/server-error-handler})
 
       (let [result     (-> (client/do-get "https://localhost:3443/user" {:insecure? true})
@@ -524,7 +524,7 @@
                                          :truststore-password "password"
                                          :truststore-type     "PKCS12"
                                          :sts-max-age-s       31536000}
-                 :handler       #::context{:ring-handler (app/handler)}
+                 :handler       #::context{:app-handler (app/handler)}
                  :error-handler app/server-error-handler})
 
       (let [result     (-> (client/do-get "https://localhost:3443/user" {:insecure? true})
@@ -555,7 +555,7 @@
                                          :truststore-password     "password"
                                          :truststore-type         "PKCS12"
                                          :sts-include-subdomains? true}
-                 :handler       #::context{:ring-handler (app/handler)}
+                 :handler       #::context{:app-handler (app/handler)}
                  :error-handler app/server-error-handler})
 
       (let [result     (-> (client/do-get "https://localhost:3443/user" {:insecure? true})

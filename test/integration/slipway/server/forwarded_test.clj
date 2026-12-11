@@ -34,7 +34,7 @@
                                         :truststore-password "password"
                                         :truststore-type     "PKCS12"
                                         :http-forwarded?     true}]
-               :handler       {::context/ring-handler (app/handler)}
+               :handler       {::context/app-handler (app/handler)}
                :error-handler app/server-error-handler})
 
     (is (= {:protocol-version      {:name "HTTP" :major 1 :minor 1}
@@ -69,7 +69,7 @@
                                         :truststore-password "password"
                                         :truststore-type     "PKCS12"
                                         :http-forwarded?     true}]
-               :handler       {::context/ring-handler (app/handler)
+               :handler       {::context/app-handler (app/handler)
                                ::compression/enabled? nil}
                :error-handler app/server-error-handler})
 
@@ -103,7 +103,7 @@
                                         :truststore-password "password"
                                         :truststore-type     "PKCS12"
                                         :http-forwarded?     true}]
-               :handler       {::context/ring-handler (app/handler)
+               :handler       {::context/app-handler (app/handler)
                                ::compression/enabled? true}
                :error-handler app/server-error-handler})
 
@@ -137,7 +137,7 @@
                                         :truststore-password "password"
                                         :truststore-type     "PKCS12"
                                         :http-forwarded?     true}]
-               :handler       {::context/ring-handler (app/handler)
+               :handler       {::context/app-handler (app/handler)
                                ::compression/enabled? false}
                :error-handler app/server-error-handler})
 
@@ -173,7 +173,7 @@
                                         :truststore-password "password"
                                         :truststore-type     "PKCS12"
                                         :http-forwarded?     true}]
-               :handler       {::context/ring-handler     (app/handler)
+               :handler       {::context/app-handler     (app/handler)
                                ::security/handler         :hash
                                ::hash/realm               "slipway"
                                ::hash/user-file           "dev-resources/jaas/hash-realm.properties"
@@ -447,7 +447,7 @@
                                         :truststore-password "password"
                                         :truststore-type     "PKCS12"
                                         :http-forwarded?     true}]
-               :handler       {::context/ring-handler     (app/handler)
+               :handler       {::context/app-handler     (app/handler)
                                ::security/handler         :hash
                                ::hash/realm               "slipway"
                                ::hash/user-file           "dev-resources/jaas/hash-realm.properties"
@@ -529,7 +529,7 @@
                                         :truststore-password "password"
                                         :truststore-type     "PKCS12"
                                         :http-forwarded?     true}]
-               :handler       {::context/ring-handler     (app/handler)
+               :handler       {::context/app-handler     (app/handler)
                                ::security/handler         :hash
                                ::hash/realm               "slipway"
                                ::hash/user-file           "dev-resources/jaas/hash-realm.properties"

@@ -53,7 +53,7 @@
 
       (test-server/start!
        #::server{:connector     {::http/port 3000}
-                 :handler       {::context/ring-handler                       (app/handler)
+                 :handler       {::context/app-handler                       (app/handler)
                                  ::context/error-handler                      (RFC9728ErrorHandler. false)
                                  ::security/handler                           :oidc
                                  ::session/enabled?                           false
@@ -325,7 +325,7 @@
 
       (test-server/start!
        #::server{:connector     {::http/port 3000}
-                 :handler       {::context/ring-handler                       (app/handler)
+                 :handler       {::context/app-handler                       (app/handler)
                                  ::context/error-handler                      (RFC9728ErrorHandler. "https://myhost:123" false)
                                  ::security/handler                           :oidc
                                  ::session/enabled?                           false
@@ -375,7 +375,7 @@
 
       (test-server/start!
        #::server{:connector     {::http/port 3000}
-                 :handler       {::context/ring-handler                       (app/handler)
+                 :handler       {::context/app-handler                       (app/handler)
                                  ::context/error-handler                      (JSONErrorHandler. false)
                                  ::security/handler                           :oidc
                                  ::session/enabled?                           false

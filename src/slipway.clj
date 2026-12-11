@@ -60,7 +60,7 @@
                            :http-compliance            "set the HttpCompliance mode, defaults to HttpCompliance/RFC9110"}
 
   #:slipway.context{:path            "the context path, default '/'"
-                    :ring-handler    "the ring-handler descendant of this context-handler"
+                    :app-handler     "the application-handler of this context-handler"
                     :null-path-info? "true if /path is not redirected to /path/, default true"
                     :virtual-hosts   "a list of ^String virtual hosts for the context"
                     :error-handler   "the error-handler used by this context-handler for context level errors"

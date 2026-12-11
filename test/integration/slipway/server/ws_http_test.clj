@@ -50,7 +50,7 @@
     (try
       (test-server/start!
        #::server{:connector     {::http/port 3000}
-                 :handler       {::context/ring-handler (app/handler)
+                 :handler       {::context/app-handler (app/handler)
                                  ::websockets/enabled?  true}
                  :error-handler app/server-error-handler})
 
@@ -109,7 +109,7 @@
     (try
       (test-server/start!
        #::server{:connector     {::http/port 3000}
-                 :handler       {::context/ring-handler     (app/handler)
+                 :handler       {::context/app-handler     (app/handler)
                                  ::security/handler         :hash
                                  ::hash/realm               "slipway"
                                  ::hash/user-file           "dev-resources/jaas/hash-realm.properties"
@@ -159,7 +159,7 @@
     (try
       (test-server/start!
        #::server{:connector     {::http/port 3000}
-                 :handler       {::context/ring-handler     (app/handler)
+                 :handler       {::context/app-handler     (app/handler)
                                  ::security/handler         :hash
                                  ::hash/realm               "slipway"
                                  ::hash/user-file           "dev-resources/jaas/hash-realm.properties"
@@ -208,7 +208,7 @@
   (try
     (test-server/start!
      #::server{:connector     {::http/port 3000}
-               :handler       {::context/ring-handler (app/handler)
+               :handler       {::context/app-handler (app/handler)
                                ::websockets/enabled?  true}
                :error-handler app/server-error-handler})
 
@@ -333,7 +333,7 @@
   (try
     (test-server/start!
      #::server{:connector     {::http/port 3000}
-               :handler       {::context/ring-handler     (app/handler)
+               :handler       {::context/app-handler     (app/handler)
                                ::security/handler         :hash
                                ::hash/realm               "slipway"
                                ::hash/user-file           "dev-resources/jaas/hash-realm.properties"
@@ -461,7 +461,7 @@
   (try
     (test-server/start!
      #::server{:connector     {::http/port 3000}
-               :handler       {::context/ring-handler     (app/handler)
+               :handler       {::context/app-handler     (app/handler)
                                ::security/handler         :hash
                                ::hash/realm               "slipway"
                                ::hash/user-file           "dev-resources/jaas/hash-realm.properties"
