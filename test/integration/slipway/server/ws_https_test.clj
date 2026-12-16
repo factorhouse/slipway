@@ -58,7 +58,7 @@
                                          :truststore-password "password"
                                          :truststore-type     "PKCS12"}
                  :handler       {::context/app-handler (app/handler)
-                                 ::websockets/enabled?  true}
+                                 ::websockets/enabled? true}
                  :error-handler app/server-error-handler})
 
       (let [{:keys [csrf-token cookies]} (client/do-get-csrf "https" "localhost" 3443 {:insecure? true})
@@ -127,7 +127,7 @@
                                          :truststore          "dev-resources/my-truststore.jks"
                                          :truststore-password "password"
                                          :truststore-type     "PKCS12"}
-                 :handler       {::context/app-handler     (app/handler)
+                 :handler       {::context/app-handler      (app/handler)
                                  ::security/handler         :hash
                                  ::hash/realm               "slipway"
                                  ::hash/user-file           "dev-resources/jaas/hash-realm.properties"
@@ -188,7 +188,7 @@
                                          :truststore          "dev-resources/my-truststore.jks"
                                          :truststore-password "password"
                                          :truststore-type     "PKCS12"}
-                 :handler       {::context/app-handler     (app/handler)
+                 :handler       {::context/app-handler      (app/handler)
                                  ::security/handler         :hash
                                  ::hash/realm               "slipway"
                                  ::hash/user-file           "dev-resources/jaas/hash-realm.properties"
@@ -248,7 +248,7 @@
                                        :truststore-password "password"
                                        :truststore-type     "PKCS12"}
                :handler       {::context/app-handler (app/handler)
-                               ::websockets/enabled?  true}
+                               ::websockets/enabled? true}
                :error-handler app/server-error-handler})
 
     (let [{:keys [csrf-token cookies]} (client/do-get-csrf "https" "localhost" 3443 {:insecure? true})
@@ -373,7 +373,7 @@
                                        :truststore          "dev-resources/my-truststore.jks"
                                        :truststore-password "password"
                                        :truststore-type     "PKCS12"}
-               :handler       {::context/app-handler     (app/handler)
+               :handler       {::context/app-handler      (app/handler)
                                ::security/handler         :hash
                                ::hash/realm               "slipway"
                                ::hash/user-file           "dev-resources/jaas/hash-realm.properties"
@@ -520,7 +520,7 @@
                                        :truststore          "dev-resources/my-truststore.jks"
                                        :truststore-password "password"
                                        :truststore-type     "PKCS12"}
-               :handler       {::context/app-handler     (app/handler)
+               :handler       {::context/app-handler      (app/handler)
                                ::security/handler         :hash
                                ::hash/realm               "slipway"
                                ::hash/user-file           "dev-resources/jaas/hash-realm.properties"

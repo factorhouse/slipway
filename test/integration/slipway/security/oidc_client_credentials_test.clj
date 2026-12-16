@@ -53,7 +53,7 @@
 
       (test-server/start!
        #::server{:connector     {::http/port 3000}
-                 :handler       {::context/app-handler                       (app/handler)
+                 :handler       {::context/app-handler                        (app/handler)
                                  ::context/error-handler                      (RFC9728ErrorHandler. false)
                                  ::security/handler                           :oidc
                                  ::session/enabled?                           false
@@ -325,7 +325,7 @@
 
       (test-server/start!
        #::server{:connector     {::http/port 3000}
-                 :handler       {::context/app-handler                       (app/handler)
+                 :handler       {::context/app-handler                        (app/handler)
                                  ::context/error-handler                      (RFC9728ErrorHandler. "https://myhost:123" false)
                                  ::security/handler                           :oidc
                                  ::session/enabled?                           false
@@ -375,7 +375,7 @@
 
       (test-server/start!
        #::server{:connector     {::http/port 3000}
-                 :handler       {::context/app-handler                       (app/handler)
+                 :handler       {::context/app-handler                        (app/handler)
                                  ::context/error-handler                      (JSONErrorHandler. false)
                                  ::security/handler                           :oidc
                                  ::session/enabled?                           false
@@ -391,11 +391,11 @@
 
         (is (= {:reason-phrase         "Unauthorized"
                 :status                401
-                :headers               {"Cache-Control"    "must-revalidate,no-cache,no-store"
-                                        "Connection"       "close"
-                                        "Content-Length"   "80"
-                                        "Content-Type"     "application/json"
-                                        "Vary"             "Accept-Encoding"}
+                :headers               {"Cache-Control"  "must-revalidate,no-cache,no-store"
+                                        "Connection"     "close"
+                                        "Content-Length" "80"
+                                        "Content-Type"   "application/json"
+                                        "Vary"           "Accept-Encoding"}
                 :body                  "{\n\"message\":\"Unauthorized\",\n\"url\":\"http://localhost:3000/user\",\n\"status\":\"401\"\n}"
                 :length                80
                 :cached                nil

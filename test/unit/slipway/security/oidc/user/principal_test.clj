@@ -38,7 +38,7 @@
   (is (= {::principal/type    ::oidc/principal
           ::principal/name    "factor-dev"
           ::user/expires-at   (Instant/ofEpochMilli 1311281975)
-          ::oidc/id-token     {"sub"   "factor-dev"
+          ::oidc/id-token     {"sub" "factor-dev"
                                "exp" 1311281970}
           ::oidc/access-token {"exp" 1311281975}
           ::oidc/response     {"access_token" "first_at"}}
@@ -46,7 +46,7 @@
                                                    {::principal/type    ::oidc/principal
                                                     ::principal/name    "factor-dev"
                                                     ::user/expires-at   (Instant/ofEpochMilli 1311281975)
-                                                    ::oidc/id-token     {"sub"   "factor-dev"
+                                                    ::oidc/id-token     {"sub" "factor-dev"
                                                                          "exp" 1311281970}
                                                     ::oidc/access-token {"exp" 1311281975}
                                                     ::oidc/response     {"access_token" "first_at"}}
@@ -59,7 +59,7 @@
                                                      {::principal/type    ::oidc/principal
                                                       ::principal/name    "factor-dev"
                                                       ::user/expires-at   (Instant/ofEpochMilli 1311281975)
-                                                      ::oidc/id-token     {"sub"   "factor-dev"
+                                                      ::oidc/id-token     {"sub" "factor-dev"
                                                                            "exp" 1311281970}
                                                       ::oidc/access-token {"exp" 1311281975}
                                                       ::oidc/response     {"access_token" "first_at"}}
@@ -72,7 +72,7 @@
     (let [user-state {::principal/type    ::oidc/principal
                       ::principal/name    "factor-dev"
                       ::user/expires-at   (Instant/ofEpochMilli 1311281975)
-                      ::oidc/id-token     {"sub"   "factor-dev"
+                      ::oidc/id-token     {"sub" "factor-dev"
                                            "exp" 1311281970}
                       ::oidc/access-token {"exp" 1311281975}
                       ::oidc/response     {"access_token" "first_at"}}
@@ -87,14 +87,14 @@
     (let [user-state {::principal/type    ::oidc/principal
                       ::principal/name    "factor-dev"
                       ::user/expires-at   (Instant/ofEpochMilli Long/MAX_VALUE)
-                      ::oidc/id-token     {"sub"   "factor-dev"
+                      ::oidc/id-token     {"sub" "factor-dev"
                                            "exp" Long/MAX_VALUE}
                       ::oidc/access-token {"exp" Long/MAX_VALUE}
                       ::oidc/response     {"access_token" "first_at"}}
           principal  (OpenIdUserPrincipalWithState. (OpenIdCredentials. {"sub" "factor-dev" "exp" Long/MAX_VALUE})
                                                     user-state
                                                     {:refresh-token-fn (fn [_id-token _response]
-                                                                         {::oidc/id-token     {"sub"   "factor-dev"
+                                                                         {::oidc/id-token     {"sub" "factor-dev"
                                                                                                "exp" 1311299999}
                                                                           ::oidc/access-token {"exp" 1311289999}
                                                                           ::oidc/response     {"access_token" "second_at"}})
@@ -111,7 +111,7 @@
     (let [user-state {::principal/type    ::oidc/principal
                       ::principal/name    "factor-dev"
                       ::user/expires-at   (Instant/ofEpochMilli 1311281975)
-                      ::oidc/id-token     {"sub"   "factor-dev"
+                      ::oidc/id-token     {"sub" "factor-dev"
                                            "exp" 1311281970}
                       ::oidc/access-token {"exp" 1311281975}
                       ::oidc/response     {"access_token" "first_at"}}
@@ -134,12 +134,12 @@
                      {::principal/type    ::oidc/principal
                       ::principal/name    "factor-dev"
                       ::user/expires-at   (Instant/ofEpochMilli 1311281975)
-                      ::oidc/id-token     {"sub"   "factor-dev"
+                      ::oidc/id-token     {"sub" "factor-dev"
                                            "exp" 1311281970}
                       ::oidc/access-token {"exp" 1311281975}
                       ::oidc/response     {"access_token" "first_at"}}
                      {:refresh-token-fn (fn [_id-token _response]
-                                          {::oidc/id-token     {"sub"   "factor-dev"
+                                          {::oidc/id-token     {"sub" "factor-dev"
                                                                 "exp" 1311299999}
                                            ::oidc/access-token {"exp" 1311289999}
                                            ::oidc/response     {"access_token" "second_at"}})
@@ -154,7 +154,7 @@
       (is (= {::principal/name    "factor-dev"
               ::principal/type    ::oidc/principal
               ::oidc/access-token {"exp" 1311281975}
-              ::oidc/id-token     {"exp"   1311281970
+              ::oidc/id-token     {"exp" 1311281970
                                    "sub" "factor-dev"}
               ::oidc/response     {"access_token" "first_at"}}
              (dissoc (.getState principal) ::user/expires-at)))
@@ -162,7 +162,7 @@
       ;; new user state returned by redeemRefreshToken call
       (is (= {::principal/name    "factor-dev"
               ::principal/type    ::oidc/principal
-              ::oidc/id-token     {"exp"   1311299999
+              ::oidc/id-token     {"exp" 1311299999
                                    "sub" "factor-dev"}
               ::oidc/access-token {"exp" 1311289999}
               ::oidc/response     {"access_token" "second_at"}}
@@ -171,7 +171,7 @@
       ;; after refresh, new state is returned by .getState on principal
       (is (= {::principal/name    "factor-dev"
               ::principal/type    ::oidc/principal
-              ::oidc/id-token     {"exp"   1311299999
+              ::oidc/id-token     {"exp" 1311299999
                                    "sub" "factor-dev"}
               ::oidc/access-token {"exp" 1311289999}
               ::oidc/response     {"access_token" "second_at"}}
@@ -184,7 +184,7 @@
                      {::principal/type    ::oidc/principal
                       ::principal/name    "factor-dev"
                       ::user/expires-at   (Instant/ofEpochMilli 1311281975)
-                      ::oidc/id-token     {"sub"   "factor-dev"
+                      ::oidc/id-token     {"sub" "factor-dev"
                                            "exp" 1311281970}
                       ::oidc/access-token {"exp" 1311281975}
                       ::oidc/response     {"access_token" "first_at"}}
@@ -202,7 +202,7 @@
       (is (= {::principal/name    "factor-dev"
               ::principal/type    ::oidc/principal
               ::oidc/access-token {"exp" 1311281975}
-              ::oidc/id-token     {"exp"   1311281970
+              ::oidc/id-token     {"exp" 1311281970
                                    "sub" "factor-dev"}
               ::oidc/response     {"access_token" "first_at"}}
              (dissoc (.getState principal) ::user/expires-at)))
@@ -210,7 +210,7 @@
       ;; new user state returned by redeemRefreshToken call
       (is (= {::principal/name    "factor-dev"
               ::principal/type    ::oidc/principal
-              ::oidc/id-token     {"exp"   1311281970
+              ::oidc/id-token     {"exp" 1311281970
                                    "sub" "factor-dev"}
               ::oidc/access-token {"exp" 1311289999}
               ::oidc/response     {"access_token" "second_at"}}
@@ -219,7 +219,7 @@
       ;; after refresh, new state is returned by .getState on principal
       (is (= {::principal/name    "factor-dev"
               ::principal/type    ::oidc/principal
-              ::oidc/id-token     {"exp"   1311281970
+              ::oidc/id-token     {"exp" 1311281970
                                    "sub" "factor-dev"}
               ::oidc/access-token {"exp" 1311289999}
               ::oidc/response     {"access_token" "second_at"}}

@@ -46,7 +46,7 @@
        #::server{:connector     {::http/port 3000}
                  :handler       {::server/handler-type ::context/handler-collection
                                  ::context/handlers    [{::context/app-handler (app/handler)
-                                                         ::context/path         "/x-context"}]}
+                                                         ::context/path        "/x-context"}]}
                  :error-handler app/server-error-handler})
 
       ;; the full path is now at /x-content/user as per the context-path
@@ -84,14 +84,14 @@
       (test-server/start!
        #::server{:connector     {::http/port 3000}
                  :handler       {::server/handler-type ::context/handler-collection
-                                 ::context/handlers    [{::context/app-handler     (app/handler)
+                                 ::context/handlers    [{::context/app-handler      (app/handler)
                                                          ::security/handler         :hash
                                                          ::hash/realm               "slipway"
                                                          ::hash/user-file           "dev-resources/jaas/hash-realm.properties"
                                                          ::hash/authenticator       (FormAuthenticator. "/login" "/login-retry" false)
                                                          ::hash/constraint-mappings app/constraints}
                                                         {::context/path             "/metrics"
-                                                         ::context/app-handler     (app/handler)
+                                                         ::context/app-handler      (app/handler)
                                                          ::security/handler         :hash
                                                          ::hash/realm               "slipway"
                                                          ::hash/users               [["prometheus" "password" ["metrics"]]]
