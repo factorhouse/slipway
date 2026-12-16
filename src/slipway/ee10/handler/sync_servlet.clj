@@ -9,11 +9,12 @@
    :name slipway.ee10.handler.SyncServletHandler
    :extends jakarta.servlet.http.HttpServlet
    :state state
-   :init init
+   :init init-state
    :constructors {[clojure.lang.IFn] []}
    :prefix "-"))
 
-(defn -init
+;; HttpServlet already has an init method
+(defn -init-state
   [handler]
   [[] [handler]])
 
