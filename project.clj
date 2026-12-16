@@ -27,7 +27,8 @@
         slipway.handler.json-error-handler
         slipway.security.oidc.jwt.processor
         slipway.security.oidc.user.principal
-        slipway.security.oauth2.rfc9728.error-handler]
+        slipway.security.oauth2.rfc9728.error-handler
+        slipway.ee10.handler.sync-servlet]
 
   :dependencies [[org.clojure/clojure "1.12.8"]
                  [org.clojure/tools.logging "1.3.2"]

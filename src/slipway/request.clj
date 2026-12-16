@@ -57,13 +57,6 @@
           ::response      response
           ::user/identity (authenticated-user request)}))
 
-(def jetty-request ::request)
-(def jetty-response ::response)
-
-(defn user
-  [request-map]
-  (::user/identity request-map))
-
 (defprotocol HasURIContext
   (uri-context [this]))
 
@@ -90,7 +83,11 @@
 
   Map
   (uri-context [request-map]
-    (uri-context (jetty-request request-map))))
+    (uri-context (::request request-map))))
+
+(defn user
+  [request-map]
+  (::user/identity request-map))
 
 (defn url
   ([request-or-request-map]
@@ -125,14 +122,14 @@
    (user/expired? (user request-map) at)))
 
 (defn invalidate-session
-  [{:keys [^Request slipway.request/request]}]
+  [{::keys [^Request request]}]
   (try
     (some-> (.getSession request false) (.invalidate))
     (catch Exception ex
       (log/debug ex "invalidate user error"))))
 
 (defn logout-user
-  [{:keys [^Request slipway.request/request ^Response slipway.request/response] :as request-map}]
+  [{::keys [^Request request ^Response response] :as request-map}]
   (when request
     (try
       (log/debug "logout" (user-type request-map) (user-name request-map))

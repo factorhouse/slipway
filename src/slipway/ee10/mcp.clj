@@ -1,4 +1,4 @@
-(ns slipway.mcp
+(ns slipway.ee10.mcp
   (:require [clojure.tools.logging :as log]
             [slipway.context :as context])
   (:import (io.modelcontextprotocol.json McpJsonDefaults)
