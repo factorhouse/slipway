@@ -25,7 +25,7 @@
   "Returns the content length, or nil if there is no content."
   [^HttpServletRequest request]
   (let [length (.getContentLength request)]
-    (if (>= length 0) length)))
+    (when (>= length 0) length)))
 
 (defn get-client-cert
   "Returns the SSL client certificate of the request, if one exists."
