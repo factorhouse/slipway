@@ -1,7 +1,12 @@
 (ns slipway.ee10.servlet
   (:require [clojure.tools.logging :as log])
   (:import (jakarta.servlet.http HttpServlet)
-           (org.eclipse.jetty.ee10.servlet ServletHolder)))
+           (org.eclipse.jetty.ee10.servlet ServletHolder)
+           (slipway.ee10.handler SyncServletHandler)))
+
+(defn handler
+  [app-handler]
+  (SyncServletHandler. app-handler))
 
 (defn holder
   [{::keys [servlet path-spec async-supported?]}]
