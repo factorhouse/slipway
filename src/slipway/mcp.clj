@@ -7,11 +7,10 @@
 (defn transport ^HttpServletMcpTransport
   [{::keys [server json-mapper context-extractor http-header-validator max-request-size
             keep-alive-interval error-statuses]
-    :or    {:json-mapper (McpJsonDefaults/getMapper)
-            :path        "/mcp"}
+    :or    {json-mapper (McpJsonDefaults/getMapper)}
     :as    opts}]
-  (let [path (::context/path opts)]
-    (log/debugf "starting MCP server at %s")
+  (let [path (or (::context/path opts) "/")]                ;; same default path applied as slipway.context/path
+    (log/debugf "starting MCP server at %s" path)
     (let [transport (-> (HttpServletMcpTransport/builder server)
                         (.jsonMapper json-mapper)
                         (.endpoint path))]
