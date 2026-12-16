@@ -41,7 +41,13 @@
                  [org.eclipse.jetty.websocket/jetty-websocket-jetty-api "12.1.16"]
                  [org.eclipse.jetty.websocket/jetty-websocket-jetty-server "12.1.16"]
                  [org.eclipse.jetty.compression/jetty-compression-server "12.1.16"]
-                 [org.eclipse.jetty.compression/jetty-compression-gzip "12.1.16"]]
+                 [org.eclipse.jetty.compression/jetty-compression-gzip "12.1.16"]
+
+                 ;; MCP specific libraries, these will be broken out into separate projects shortly.
+                 ;; Servlet-API and Jetty-Servlet to 6.1.0 and ee11 shortly.
+                 [jakarta.servlet/jakarta.servlet-api "6.0.0" :scope "provided"]
+                 [org.eclipse.jetty.ee10/jetty-ee10-servlet "12.1.16"]
+                 [io.modelcontextprotocol.sdk/mcp-core "2.2.1"]]
 
   :source-paths ["src"]
   :java-source-paths ["src-java"]

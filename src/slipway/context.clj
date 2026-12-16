@@ -50,16 +50,16 @@
     handler))
 
 (defn base-handler
-  [{::keys [path null-path-info? virtual-hosts error-handler]
+  [^ContextHandler context-handler
+   {::keys [path null-path-info? virtual-hosts error-handler]
     :or    {path "/"}}]
   (log/debugf "creating context-handler, path %s, null-path-info? %s, virtual-hosts? %s, error-handler? %s"
               path null-path-info? (some? virtual-hosts) (some? error-handler))
-  (let [context-handler (ContextHandler.)]
-    (.setContextPath context-handler path)
-    (.setAllowNullPathInContext context-handler (not (false? null-path-info?)))
-    (some->> virtual-hosts (.setVirtualHosts context-handler))
-    (some->> error-handler (.setErrorHandler context-handler))
-    context-handler))
+  (.setContextPath context-handler path)
+  (.setAllowNullPathInContext context-handler (not (false? null-path-info?)))
+  (some->> virtual-hosts (.setVirtualHosts context-handler))
+  (some->> error-handler (.setErrorHandler context-handler))
+  context-handler)
 
 (defn handler
   "Request routing is handled in the following order:
@@ -72,7 +72,7 @@
      -> SyncHandler
      -> ApplicationHandler (your Clojure code)"
   [^Server server {::keys [app-handler] :as opts}]
-  (let [context-handler     (base-handler opts)
+  (let [context-handler     (base-handler (ContextHandler.) opts)
         application-handler (-> (application-handler app-handler opts)
                                 (wrap-websockets context-handler server app-handler opts)
                                 (wrap-security-and-session opts)
