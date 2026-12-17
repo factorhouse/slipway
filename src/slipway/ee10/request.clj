@@ -4,7 +4,6 @@
             [slipway.request :as request]
             [slipway.user :as user])
   (:import (jakarta.servlet.http HttpServletRequest HttpServletResponse)
-           (java.time Instant)
            (java.util Locale)
            (org.eclipse.jetty.ee10.servlet ServletContextRequest)))
 
@@ -69,34 +68,6 @@
     (when-let [^ServletContextRequest context-request (ServletContextRequest/getServletContextRequest request)]
       (request/uri-context context-request))))
 
-(defn user
-  [request-map]
-  (::user/identity request-map))
-
-(defn user-type
-  [request-map]
-  (user/type (user request-map)))
-
-(defn user-name
-  [request-map]
-  (user/name (user request-map)))
-
-(defn user-roles
-  [request-map]
-  (user/roles (user request-map)))
-
-(defn user-expires-in
-  ([request-map]
-   (user/expires-in (user request-map) (Instant/now)))
-  ([request-map ^Instant at]
-   (user/expires-in (user request-map) at)))
-
-(defn user-expired?
-  ([request-map]
-   (user/expired? (user request-map) (Instant/now)))
-  ([request-map ^Instant at]
-   (user/expired? (user request-map) at)))
-
 (defn invalidate-session
   [{::keys [^HttpServletRequest request]}]
   (try
@@ -108,7 +79,7 @@
   [{::keys [^HttpServletRequest request] :as request-map}]
   (when request
     (try
-      (log/debug "logout" (user-type request-map) (user-name request-map))
+      (log/debug "logout" (request/user-type request-map) (request/user-name request-map))
       (.logout request)
       (invalidate-session request-map)
       (catch Exception ex
