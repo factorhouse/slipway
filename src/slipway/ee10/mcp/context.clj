@@ -2,8 +2,8 @@
   (:require [slipway.compression :as compression]
             [slipway.context :as context]
             [slipway.ee10.context :as ee10.context]
+            [slipway.ee10.mcp :as mcp]
             [slipway.ee10.servlet :as ee10.servlet]
-            [slipway.mcp :as mcp]
             [slipway.server :as server])
   (:import (org.eclipse.jetty.server Server)))
 
