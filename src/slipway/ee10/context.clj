@@ -3,8 +3,7 @@
             [slipway.context :as context]
             [slipway.ee10.servlet :as servlet]
             [slipway.ee10.session :as session]
-            [slipway.security :as security]
-            [slipway.server :as server])
+            [slipway.security :as security])
   (:import (org.eclipse.jetty.ee10.servlet ServletContextHandler ServletHolder)
            (org.eclipse.jetty.server Server)))
 
@@ -47,6 +46,6 @@
 (comment
   #:slipway.ee10.context{:servlets "a vector of slipway.ee10.servlet configuration"})
 
-(defmethod server/handler ::handler
+(defmethod context/handler ::handler
   [^Server _server opts]
   (handler opts))

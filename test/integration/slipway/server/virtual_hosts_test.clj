@@ -36,29 +36,29 @@
                                   ::http/port 3000}
                                  {::http/name "connector-3001"
                                   ::http/port 3001}]
-                 :handler       {::server/handler-type ::context/handler-collection
-                                 ::context/handlers    [{::context/app-handler      (app/handler)
-                                                         ::context/virtual-hosts    ["@connector-3000"]
-                                                         ::security/handler         :hash
-                                                         ::hash/realm               "slipway"
-                                                         ::hash/user-file           "dev-resources/jaas/hash-realm.properties"
-                                                         ::hash/authenticator       (FormAuthenticator. "/login" "/login-retry" false)
-                                                         ::hash/constraint-mappings app/constraints}
-                                                        {::context/path             "/metrics"
-                                                         ::context/virtual-hosts    ["@connector-3000"]
-                                                         ::context/app-handler      (app/handler)
-                                                         ::security/handler         :hash
-                                                         ::hash/realm               "slipway"
-                                                         ::hash/users               [["prometheus" "password" ["metrics"]]]
-                                                         ::hash/authenticator       (BasicAuthenticator.)
-                                                         ::hash/constraint-mappings app/constraints}
-                                                        {::context/virtual-hosts    ["@connector-3001"]
-                                                         ::context/app-handler      (app/handler)
-                                                         ::security/handler         :hash
-                                                         ::hash/realm               "slipway"
-                                                         ::hash/users               [["x-user" "x-password" ["x-role"]]]
-                                                         ::hash/authenticator       (FormAuthenticator. "/login" "/login-retry" false)
-                                                         ::hash/constraint-mappings app/constraints}]}
+                 :handler       {::context/type     ::context/handler-collection
+                                 ::context/handlers [{::context/app-handler      (app/handler)
+                                                      ::context/virtual-hosts    ["@connector-3000"]
+                                                      ::security/handler         :hash
+                                                      ::hash/realm               "slipway"
+                                                      ::hash/user-file           "dev-resources/jaas/hash-realm.properties"
+                                                      ::hash/authenticator       (FormAuthenticator. "/login" "/login-retry" false)
+                                                      ::hash/constraint-mappings app/constraints}
+                                                     {::context/path             "/metrics"
+                                                      ::context/virtual-hosts    ["@connector-3000"]
+                                                      ::context/app-handler      (app/handler)
+                                                      ::security/handler         :hash
+                                                      ::hash/realm               "slipway"
+                                                      ::hash/users               [["prometheus" "password" ["metrics"]]]
+                                                      ::hash/authenticator       (BasicAuthenticator.)
+                                                      ::hash/constraint-mappings app/constraints}
+                                                     {::context/virtual-hosts    ["@connector-3001"]
+                                                      ::context/app-handler      (app/handler)
+                                                      ::security/handler         :hash
+                                                      ::hash/realm               "slipway"
+                                                      ::hash/users               [["x-user" "x-password" ["x-role"]]]
+                                                      ::hash/authenticator       (FormAuthenticator. "/login" "/login-retry" false)
+                                                      ::hash/constraint-mappings app/constraints}]}
                  :error-handler app/server-error-handler})
 
       (testing "port :3000, default context, form authentication"

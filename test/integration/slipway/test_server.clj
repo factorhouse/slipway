@@ -126,7 +126,7 @@
   (let [app-servlet {::ee10.servlet/path-spec "/"
                      ::ee10.servlet/servlet   (ee10.servlet/handler (app/handler ee10.request/logout-user))}]
     (start! #::server{:connector     {::http/port 3000}
-                      :handler       {::server/handler-type      ::ee10.context/handler
+                      :handler       {::context/type             ::ee10.context/handler
                                       ::ee10.context/servlets    [app-servlet]
                                       ::security/handler         :oidc
                                       ::oidc/issuer              "http://localhost:8080/realms/master"

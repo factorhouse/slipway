@@ -7,7 +7,6 @@
             [slipway.security.oidc]
             [slipway.security.oidc.authorization-code-flow]
             [slipway.security.oidc.client-credentials-flow]
-            [slipway.server :as server]
             [slipway.session :as session]
             [slipway.websockets :as websockets])
   (:import (org.eclipse.jetty.server Handler Server)
@@ -61,7 +60,7 @@
   (some->> error-handler (.setErrorHandler context-handler))
   context-handler)
 
-(defn handler
+(defn context-handler
   "Request routing is handled in the following order:
      -> Request
      -> ContextHandler
@@ -81,18 +80,21 @@
     context-handler))
 
 (comment
-  #:slipway.context{:path            "the context path, default '/'"
+  #:slipway.context{:type            "the dispatch value for context handler implementation :default is :slipway.context/handler"
+                    :path            "the context path, default '/'"
                     :app-handler     "the application-handler of this context-handler"
                     :null-path-info? "true if /path is not redirected to /path/, default true"
                     :virtual-hosts   "a list of ^String virtual hosts for the context"
                     :error-handler   "the error-handler used by this context-handler for context level errors"
                     :handlers        "a sequence of [:slipway.context], when used with ::server/handler of ::context/handler-collection"})
 
-(defmethod server/handler :default
-  [^Server server opts]
-  (handler server opts))
+(defmulti ^Handler handler (fn [_server opts] (::type opts)))
 
-(defmethod server/handler ::handler-collection
+(defmethod handler :default
+  [^Server server opts]
+  (context-handler server opts))
+
+(defmethod handler ::handler-collection
   [^Server server opts]
   (log/debugf "creating context-handler collection with [%s] handlers" (count opts))
   (ContextHandlerCollection. (into-array ContextHandler (map (partial handler server) (::handlers opts)))))
