@@ -2,7 +2,7 @@
   (:require [clojure.tools.logging :as log]
             [slipway.context :as context])
   (:import (org.eclipse.jetty.io ByteBufferPool)
-           (org.eclipse.jetty.server Connector Handler Server)
+           (org.eclipse.jetty.server Connector Server)
            (org.eclipse.jetty.util.thread Scheduler ThreadPool)))
 
 (defmulti ^Connector connector (fn [_server opts] (keyword (namespace (first (keys opts))) "connector")))
