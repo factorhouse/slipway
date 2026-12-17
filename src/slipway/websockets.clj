@@ -32,10 +32,10 @@
         (when cb (.succeed cb))))))
 
 (defn reify-ws-creator ^WebSocketCreator
-  [ring-handler]
+  [app-handler]
   (reify WebSocketCreator
     (^Object createWebSocket [_ ^ServerUpgradeRequest request ^ServerUpgradeResponse response ^org.eclipse.jetty.util.Callback cb]
-      (let [handshake (ring-handler (request/request-map request response))]
+      (let [handshake (app-handler (request/request-map request response))]
         (or (some-> handshake ::sente/server-adapter (proxy-ws-adapter))
             (do (response/update-response request response handshake)
                 (.succeeded cb)))))))
@@ -58,7 +58,7 @@
                        :auto-fragment            "websocket auto fragment (boolean), default true"})
 
 (defn handler ^WebSocketUpgradeHandler
-  [^Server server ^ContextHandler handler ring-handler opts]
+  [^Server server ^ContextHandler handler app-handler opts]
   (let [{::keys [enabled? path-spec idle-timeout-ms input-buffer-bytes output-buffer-bytes max-text-message-bytes
                  max-binary-message-bytes max-frame-bytes max-outgoing-frames auto-fragment]
          :or    {path-spec       "/chsk"
@@ -77,4 +77,4 @@
          (some->> max-frame-bytes (.setMaxFrameSize container))
          (some->> max-outgoing-frames (.setMaxOutgoingFrames container))
          (some->> auto-fragment (.setAutoFragment container))
-         (.addMapping container path-spec (reify-ws-creator ring-handler)))))))
+         (.addMapping container path-spec (reify-ws-creator app-handler)))))))

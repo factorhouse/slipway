@@ -2,7 +2,6 @@
   (:require [clojure.tools.logging :as log]
             [slipway.connector.http]
             [slipway.connector.https]
-            [slipway.context]
             [slipway.server :as server]
             [slipway.user])
   (:import (org.eclipse.jetty.server Server)))
@@ -60,7 +59,7 @@
                            :http-compliance            "set the HttpCompliance mode, defaults to HttpCompliance/RFC9110"}
 
   #:slipway.context{:path            "the context path, default '/'"
-                    :ring-handler    "the ring-handler descendant of this context-handler"
+                    :app-handler     "the application-handler of this context-handler"
                     :null-path-info? "true if /path is not redirected to /path/, default true"
                     :virtual-hosts   "a list of ^String virtual hosts for the context"
                     :error-handler   "the error-handler used by this context-handler for context level errors"
@@ -177,7 +176,6 @@
   #:slipway.server{:connector     "the connector supported by this server"
                    :connectors    "the connectors supported by this server (when many connectors supported)"
                    :handler       "the handler for this server"
-                   :handler-type  "the dispatch value for the handler implementation :default is slipway.context/handler"
                    :thread-pool   "the thread-pool used by this server (nil for default behaviour)"
                    :scheduler     "the scheduler used by this server (nil for default behaviour)"
                    :buffer-pool   "the buffer-pool used by this server (nil for default behaviour)"

@@ -1,7 +1,7 @@
 (ns slipway.security.oauth2.rfc9728
   (:require [slipway.request :as request]))
 
-;;https://www.rfc-editor.org/info/rfc9728/#RFC8414
+;;https://www.rfc-editor.org/info/rfc9728
 
 (def metadata-path
   "/.well-known/oauth-protected-resource")
@@ -13,11 +13,6 @@
 (defn metadata-url-header-value
   [resource-url]
   (format "Bearer resource_metadata=\"%s\"" (metadata-url resource-url)))
-
-(defn response-401
-  [resource-url]
-  {:status  401
-   :headers {"WWW-Authenticate" (metadata-url-header-value resource-url)}})
 
 (defn resource-url
   [request-or-request-map]

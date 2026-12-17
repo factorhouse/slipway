@@ -13,12 +13,12 @@
           (.add jetty-headers ^String key ^String val))))))
 
 (defn update-response
-  "Update the Jetty response from a ring-like response map"
+  "Update the Jetty response from a response map"
   [^Request request ^Response response response-map]
   (let [{:keys [status headers body]} response-map]
     (when status
       (.setStatus response status))
     (set-headers response headers)
-    ;; Note: ring.core.protocols/StreamableResponseBody not supported as a body format
+    ;; Note: ring.core.protocols/StreamableResponseBody not supported as a body format for async handlers
     ;; See: https://github.com/ring-clojure/ring/issues/491
     (protocols/write-body-to-stream body response-map (Response/asBufferedOutputStream request response))))

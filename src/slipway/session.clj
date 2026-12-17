@@ -1,7 +1,7 @@
 (ns slipway.session
   (:require [clojure.tools.logging :as log])
   (:import (org.eclipse.jetty.http HttpCookie$SameSite)
-           (org.eclipse.jetty.session SessionHandler)))
+           (org.eclipse.jetty.session AbstractSessionManager SessionHandler)))
 
 (defn cookie-same-site
   [same-site]
@@ -34,9 +34,9 @@
 ;String SAME_SITE_ATTRIBUTE = "SameSite";
 ;String SECURE_ATTRIBUTE = "Secure";
 ;String PARTITIONED_ATTRIBUTE = "Partitioned";
-
-(defn handler ^SessionHandler
-  [{::keys [enabled? secure-request-only? http-only? same-site max-inactive-interval-s cookie-name session-id-manager
+(defn base-handler
+  [^AbstractSessionManager session-manager
+   {::keys [enabled? secure-request-only? http-only? same-site max-inactive-interval-s cookie-name session-id-manager
             refresh-cookie-age-s path-parameter-name using-cookies using-uri-parameters]
     ;; in-line with ring https://github.com/ring-clojure/ring-defaults/blob/master/src/ring/middleware/defaults.clj#L44
     :or    {enabled?                true
@@ -50,7 +50,7 @@
   (when enabled?
     (log/debug "creating session handler")
     (let [same-site       (cookie-same-site same-site)
-          session-handler (doto (SessionHandler.)
+          session-handler (doto session-manager
                             (.setUsingCookies using-cookies)
                             (.setUsingUriParameters using-uri-parameters)
                             (.setSecureRequestOnly secure-request-only?)
@@ -62,3 +62,7 @@
       (some->> refresh-cookie-age-s (.setRefreshCookieAge session-handler))
       (some->> path-parameter-name (.setSessionIdPathParameterName session-handler))
       session-handler)))
+
+(defn handler ^SessionHandler
+  [opts]
+  (base-handler (SessionHandler.) opts))

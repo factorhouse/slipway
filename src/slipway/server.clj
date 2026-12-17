@@ -1,10 +1,9 @@
 (ns slipway.server
-  (:require [clojure.tools.logging :as log])
+  (:require [clojure.tools.logging :as log]
+            [slipway.context :as context])
   (:import (org.eclipse.jetty.io ByteBufferPool)
-           (org.eclipse.jetty.server Connector Handler Server)
+           (org.eclipse.jetty.server Connector Server)
            (org.eclipse.jetty.util.thread Scheduler ThreadPool)))
-
-(defmulti ^Handler handler (fn [_server opts] (::handler-type opts)))
 
 (defmulti ^Connector connector (fn [_server opts] (keyword (namespace (first (keys opts))) "connector")))
 
@@ -12,7 +11,6 @@
   #:slipway.server{:connector     "the connector supported by this server"
                    :connectors    "the connectors supported by this server (when many connectors supported)"
                    :handler       "the handler for this server"
-                   :handler-type  "the dispatch value for the handler implementation :default is slipway.context/handler"
                    :thread-pool   "the thread-pool used by this server (nil for default behaviour)"
                    :scheduler     "the scheduler used by this server (nil for default behaviour)"
                    :buffer-pool   "the buffer-pool used by this server (nil for default behaviour)"
@@ -29,6 +27,6 @@
                                        (if connector-config
                                          [(connector server connector-config)]
                                          (map #(connector server %) connectors))))
-    (.setHandler server (handler server handler-config))
+    (.setHandler server (context/handler server handler-config))
     (some->> error-handler (.setErrorHandler server))
     server))

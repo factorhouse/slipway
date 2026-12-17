@@ -27,11 +27,15 @@
    :body    (html/login-page true)})
 
 (defn logout-handler
-  [request-map]
-  (request/logout-user request-map)
-  {:status  302
-   :headers {"location" "/"}
-   :session nil})
+  [logout-fn]
+  ;; logout-fn is parameterized because you log out differently for native requests and ee/servlet requests.
+  ;; we default to native logout, but tests override it to the ee/servlet logout impl on occasion
+  (let [logout (or logout-fn request/logout-user)]
+    (fn [request-map]
+      (logout request-map)
+      {:status  302
+       :headers {"location" "/"}
+       :session nil})))
 
 (defn home-handler
   [_]
@@ -74,12 +78,12 @@
 (def server-error-handler (error/handler server-error-body-fn))
 
 (defn routes
-  [sente]
+  [sente logout-fn]
   [""
    ["/up" {:get {:handler up}}]
    ["/login" {:get {:handler login-handler}}]
    ["/login-retry" {:get {:handler login-retry-handler}}]
-   ["/logout" {:get {:handler logout-handler}}]
+   ["/logout" {:get {:handler (logout-handler logout-fn)}}]
    ["/" {:get {:handler home-handler}}]
    ["/user" {:get {:handler user-handler}}]
    ["/chsk" {:get {:handler (:ws-handshake-fn sente)}}]
@@ -103,20 +107,22 @@
             :body    (html/error-page 500 "Application Error")}))))
 
 (defn handler
-  []
-  (let [sente-config   {:allowed-origins #{"http://localhost:3000"
-                                           "http://localhost:3443"}}
-        session-config {:store (ring.session.memory/memory-store)}]
-    (-> (reitit/ring-handler
-         (reitit/router (routes (sente/start {:slipway.sente/options sente-config})))
-         (reitit/routes
-          (reitit/create-resource-handler {:path "/"})
-          (reitit/create-default-handler error-handlers)))
-        (wrap-errors)
-        (ring.forgery/wrap-anti-forgery)
-        (ring.session/wrap-session session-config)
-        (ring.params.kw/wrap-keyword-params)
-        (ring.params/wrap-params))))
+  ([]
+   (handler nil))
+  ([logout-fn]
+   (let [sente-config   {:allowed-origins #{"http://localhost:3000"
+                                            "http://localhost:3443"}}
+         session-config {:store (ring.session.memory/memory-store)}]
+     (-> (reitit/ring-handler
+          (reitit/router (routes (sente/start {:slipway.sente/options sente-config}) logout-fn))
+          (reitit/routes
+           (reitit/create-resource-handler {:path "/"})
+           (reitit/create-default-handler error-handlers)))
+         (wrap-errors)
+         (ring.forgery/wrap-anti-forgery)
+         (ring.session/wrap-session session-config)
+         (ring.params.kw/wrap-keyword-params)
+         (ring.params/wrap-params)))))
 
 (def constraints
   [["/up" Constraint/ALLOWED]
